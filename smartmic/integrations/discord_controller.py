@@ -57,6 +57,14 @@ class DiscordController:
             return MuteResult(True, after, "Discord mute verified")
         return MuteResult(False, after, "Discord did not expose a verified muted state")
 
+    def send_mute_hotkey(self) -> bool:
+        """Best-effort documented Discord mute toggle for the MVP.
+
+        This deliberately does not claim that Discord changed state. The caller
+        must present the result as unverified unless it can observe Discord.
+        """
+        return _send_discord_mute_hotkey()
+
 
 def _send_discord_mute_hotkey() -> bool:
     """Send Ctrl+Shift+M through SendInput (Windows only)."""

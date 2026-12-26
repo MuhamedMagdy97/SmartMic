@@ -29,3 +29,17 @@ will not simulate success.
 The Discord safety boundary and automated tests are implemented first. The
 audio engine, timer, settings, tray, GUI, and packaging are intentionally next;
 they depend on the live Discord proof rather than assuming it.
+
+## Console MVP
+
+The best-effort end-to-end microphone flow is available while the verified
+Discord-state problem is being evaluated:
+
+```powershell
+py -3 -m pip install -r requirements.txt
+py -3 tools/smartmic_mvp.py --seconds 30 --unmute-hotkey ctrl+alt+m
+```
+
+After 30 seconds below the RMS threshold, it sends Discord's mute shortcut.
+Press `Ctrl+Alt+M` to send the same Discord toggle shortcut and reset the
+timer. The console explicitly labels the Discord result as unverified.

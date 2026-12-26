@@ -2,4 +2,5 @@ numpy>=2.0
 sounddevice>=0.5
 PySide6>=6.8
 pywinauto>=0.6.9; platform_system == "Windows"
+keyboard>=0.13.5; platform_system == "Windows"
 pyinstaller>=6.10
