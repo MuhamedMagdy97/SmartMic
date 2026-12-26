@@ -43,3 +43,19 @@ py -3 tools/smartmic_mvp.py --seconds 30 --unmute-hotkey ctrl+alt+m
 After 30 seconds below the RMS threshold, it sends Discord's mute shortcut.
 Press `Ctrl+Alt+M` to send the same Discord toggle shortcut and reset the
 timer. The console explicitly labels the Discord result as unverified.
+
+## GUI and executable
+
+The PySide6 interface is in `smartmic/main.py`. It persists the timeout,
+threshold, and manual-unmute hotkey, shows the live microphone RMS level, and
+starts/stops the same monitoring engine.
+
+Build the standalone Windows executable:
+
+```powershell
+py -3 -m pip install -r requirements.txt
+py -3 build.py
+```
+
+The result is `dist\SmartMic.exe`. The GUI still labels Discord state as
+unverified because the desktop client does not expose a supported state API.
