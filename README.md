@@ -1,0 +1,31 @@
+# SmartMic
+
+SmartMic is being built as a Windows utility that monitors local microphone
+silence and mutes Discord only.
+
+## Discord integration proof first
+
+Discord's official desktop shortcut is **Ctrl+Shift+M**. Discord does not
+publish a supported API for muting the local user's microphone. SmartMic uses
+the documented shortcut, but only after Windows UI Automation exposes Discord's
+current mute state. It verifies the state after the key press and never claims
+success otherwise. It never changes the Windows microphone or any other app.
+
+With Discord running and connected to a voice channel, install dependencies and
+run:
+
+```powershell
+py -3 -m pip install -r requirements.txt
+py -3 tools/discord_proof.py
+```
+
+The probe must print `PROOF PASSED` before the GUI and audio engine are treated
+as ready for integration. If it prints `PROOF BLOCKED`, the installed Discord
+build is not exposing a verifiable mute state through UI Automation; SmartMic
+will not simulate success.
+
+## Current status
+
+The Discord safety boundary and automated tests are implemented first. The
+audio engine, timer, settings, tray, GUI, and packaging are intentionally next;
+they depend on the live Discord proof rather than assuming it.
